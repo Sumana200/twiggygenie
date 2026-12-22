@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/client",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "{dist/server/**,data/twiggy_genie_v1/**,node_modules/sql.js/dist/sql-wasm.wasm}"
+    }
+  },
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/index.js" },
+    { "source": "/health", "destination": "/api/index.js" },
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ]
+}
